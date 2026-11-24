@@ -1,0 +1,5 @@
+PUT /kv/malformed-06 HTTP/1.1
+Host: localhost
+Content-Length: 5
+
+helloEXTRA-BYTES-AFTER-THE-BODY

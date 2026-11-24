@@ -1,0 +1,9 @@
+#!/usr/bin/env sh
+# Runs the current exercise's checks before each commit on an exercise branch (fnd-01, fnd-02, …).
+branch=$(git rev-parse --abbrev-ref HEAD 2>/dev/null || echo "")
+case "$branch" in
+  fnd-[0-9][0-9]) ex=$(printf '%s' "$branch" | tr 'a-z' 'A-Z') ;;
+  *) exit 0 ;;
+esac
+echo "pre-commit: running the $ex checks (skip with git commit --no-verify)"
+exec "$(command -v python3 || command -v python)" run.py check "$ex"

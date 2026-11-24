@@ -1,0 +1,32 @@
+name: checks
+on:
+  push:
+  pull_request:
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:   # FND-09 on. The checks connect as postgres/postgres (CHECKS_PG_URL's default).
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 2s --health-timeout 3s --health-retries 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      # Using another language? Add its setup step here (e.g. actions/setup-go).
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq strace   # crashbox --powerloss (FND-03)
+      - run: if [ -f package-lock.json ]; then npm ci; elif [ -f package.json ]; then npm install; fi   # e.g. pg (FND-09)
+      - run: python run.py setup
+      - run: python run.py check-ci

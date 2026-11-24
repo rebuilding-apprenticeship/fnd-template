@@ -1,0 +1,13 @@
+[project]
+name = "fnd-checks"
+version = "0.1.0"
+description = "Black-box checks for the fundamentals (FND) exercises"
+requires-python = ">=3.11"
+dependencies = ["pytest>=8.3", "psycopg[binary]>=3.2"]   # psycopg: FND-09 on (Postgres)
+
+[tool.pytest.ini_options]
+addopts = "-q --tb=short -p no:cacheprovider"
+testpaths = ["."]
+
+[tool.uv]
+package = false

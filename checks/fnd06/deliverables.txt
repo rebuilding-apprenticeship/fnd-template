@@ -1,0 +1,5 @@
+races/01.md
+races/02.md
+races/03.md
+races/04.md
+run.sh

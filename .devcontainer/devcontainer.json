@@ -1,0 +1,19 @@
+{
+  // Opens this repository in a GitHub codespace (Code → Codespaces → Create codespace) with
+  // everything the track needs: Python, Node, uv, Postgres 16 and strace. No Docker needed.
+  "name": "Fundamentals (FND)",
+  "image": "mcr.microsoft.com/devcontainers/python:1-3.12-bookworm",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": { "version": "22" }
+  },
+  "hostRequirements": { "cpus": 2 },
+  // strace (FND-03's power-loss test) needs to trace your program.
+  "capAdd": ["SYS_PTRACE"],
+  "securityOpt": ["seccomp=unconfined"],
+  "postCreateCommand": "bash .devcontainer/setup.sh",
+  "postStartCommand": "sudo service postgresql start",
+  "customizations": {
+    "codespaces": { "openFiles": ["README.md"] },
+    "vscode": { "extensions": ["ms-python.python"] }
+  }
+}

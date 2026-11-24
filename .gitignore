@@ -1,0 +1,7 @@
+.venv/
+checks/.venv/
+__pycache__/
+node_modules/
+.ci-*.xml
+data/
+*.log

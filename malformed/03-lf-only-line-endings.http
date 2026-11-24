@@ -1,0 +1,3 @@
+GET /kv/malformed-03 HTTP/1.1
+Host: localhost
+
