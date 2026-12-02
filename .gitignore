@@ -5,3 +5,6 @@ node_modules/
 .ci-*.xml
 data/
 *.log
+
+# macOS Finder files
+.DS_Store
