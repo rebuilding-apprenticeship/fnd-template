@@ -66,8 +66,12 @@ def main(repo: Path, template: str, args: list[str]) -> int:
     if _git(repo, "rev-parse", "--git-dir", check=False) == "":
         print("This folder isn't a git repository, so there's nothing to update.")
         return 1
-    if _git(repo, "status", "--porcelain", "--untracked-files=no"):
-        print("You have uncommitted changes. Commit them first (python run.py submit, or git commit), then update.")
+    dirty = _git(repo, "status", "--porcelain", "--untracked-files=no")
+    if dirty:
+        print("These files have changes that aren't committed, so the update would have to switch branches over them:\n")
+        print("\n".join(f"  {line}" for line in dirty.splitlines()))
+        print("\nCommit them (git commit -am \"…\"), or set them aside for the update and bring them back after:\n"
+              "  git stash && python run.py update && git stash pop")
         return 1
     current = _git(repo, "branch", "--show-current")
     if not current:
