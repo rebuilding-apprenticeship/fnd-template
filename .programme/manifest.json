@@ -1,6 +1,6 @@
 {
  "template": "rebuilding-apprenticeship/fnd-template",
- "version": "4bede7e926d5",
+ "version": "64e1e6d2433f",
  "files": {
   ".devcontainer/devcontainer.json": "e6b6797848860fd175df619f6be21d7d8e012b364cdb0d17f50f72376068dbdb",
   ".devcontainer/setup.sh": "f37365eae389bc0d26b64d427f0b344b1bca0f515f47488d4edbb1fd21a5f9af",
@@ -9,8 +9,8 @@
   ".github/workflows/checks.yml": "e6ae17fbc41456b72dafd567746bdadd53aaa9836acc9ace61783b80565e3376",
   ".gitignore": "e0cc7db1b149a0aded3768c212c606950a8dcdd13c0f6cdea9d31de7718552b6",
   ".programme/update.py": "01f36510847d7ab05f611de329f8baafdae7b988635263885d22eae225583b36",
-  "LICENSE": "a6cd2334f9f18d8951ab0a238c2a18b2b19289125dcab07949fc8a5f7bb5f5f5",
-  "LICENSE-CONTENT.md": "84c6e794187569e9afb556ef7e8f9cf7e97ae6acb16c0b2cc8cd0fb8893f8091",
+  "LICENSE": "99076fe6bbd3115a2a4c84adfba0dc071e4f7d681e6d1d6b33c0875fca944364",
+  "LICENSE-CONTENT.md": "a19519a00bdd9e756c0cf42249b1cb52f4949b8d06988b7841492657ca934606",
   "README.md": "8c8d7695a322ae4b2c21014fd4fa1749506b33c315dd4ddbb6a4362514e61321",
   "briefs/FND-01.md": "6cbbfac82b56dce1b452291b089bb7cd98f725d4e1edd0c85cb28b925272eaba",
   "briefs/FND-02.md": "ec28f05543333e756aaa6a9d5cb3c05b125e113d98bf59a6835210b62d0fab96",
