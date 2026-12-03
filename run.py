@@ -31,6 +31,7 @@ HELP = f"""Usage: python run.py <command>
 
   setup                      install the checks' tools (needs uv)
   doctor                     check that everything this track needs is installed and running
+  update                     bring the programme's files up to date (never touches your work)
   start FND-01 [--lang python|typescript]
                              start an exercise: creates its branch, prints the brief,
                              and with --lang copies a minimal starter into src/ (first time only)
@@ -250,6 +251,7 @@ def cmd_doctor(args: list[str]) -> int:
     row(free_gb >= 2, f"{free_gb:.0f} GB free on disk", "Free up at least 2 GB.")
 
     print("\nAll set." if problems == 0 else f"\n{problems} thing(s) to fix above.")
+    programme_note()
     return 1 if problems else 0
 
 
@@ -257,8 +259,39 @@ def cmd_tool(name: str, args: list[str]) -> int:
     return in_checks("python", f"tools/{name}.py", *args)
 
 
+def programme():
+    """The shared updater and this copy's template (.programme/), or (None, None) in a copy made before it existed."""
+    import importlib.util
+    import json
+    if not (REPO / ".programme" / "update.py").exists():
+        return None, None
+    try:
+        template = json.loads((REPO / ".programme" / "manifest.json").read_text())["template"]
+    except (OSError, ValueError, KeyError):
+        template = "rebuilding-apprenticeship/fnd-template"  # a copy made before manifests: update.py was fetched by hand
+    spec = importlib.util.spec_from_file_location("programme_update", REPO / ".programme" / "update.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module, template
+
+
+def programme_note() -> None:
+    """For doctor: say so if the programme's files have changed since this copy was made or last updated."""
+    module, template = programme()
+    if module and module.newer_version(REPO, template):
+        print("\nnote The programme's files have been updated since your copy. Run: python run.py update")
+
+
+def cmd_update(args: list[str]) -> int:
+    module, template = programme()
+    if not module:
+        return fail("This repository can't update itself: it was made before `python run.py update` existed, or it's an "
+                    "advanced-tier repository. Ask in your cohort's channel.")
+    return module.main(REPO, template, args)
+
+
 COMMANDS = {"setup": cmd_setup, "doctor": cmd_doctor, "start": cmd_start, "check": cmd_check,
-            "check-all": cmd_check_all, "check-ci": cmd_check_ci, "hooks": cmd_hooks, "submit": cmd_submit}
+            "check-all": cmd_check_all, "check-ci": cmd_check_ci, "hooks": cmd_hooks, "submit": cmd_submit, "update": cmd_update}
 
 
 def main(argv: list[str]) -> int:

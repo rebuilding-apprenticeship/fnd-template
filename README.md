@@ -53,9 +53,13 @@ python run.py flaky --upstream 8080           # FND-11: a fault-injecting proxy 
 | Leave alone | |
 |---|---|
 | `starters/` | the originals that `start --lang` copies into `src/`. Editing them changes nothing: the checks run what's in `src/` |
-| `briefs/`, `checks/`, `tools/`, `malformed/`, `races/`, `run.py` | the exercises, the checks and their tools. If one looks wrong, ask; don't change it |
+| `briefs/`, `checks/`, `tools/`, `malformed/`, `races/`, `run.py`, `.programme/` | the exercises, the checks and their tools. If one looks wrong, ask; don't change it |
 
 `python run.py` on its own lists every command. The checks never read your code. They start your programs through `run.sh` and talk to them over sockets, files and signals, so edit `run.sh` as each exercise asks.
+
+## Keeping up to date
+
+Now and then the programme fixes a check or clarifies a brief. `python run.py doctor` tells you when there's something new, and `python run.py update` brings it in: it changes only files you haven't touched, commits the update on `main`, and merges it into the branch you're on. Your code and write-ups are never changed; if a file you've edited also changed in the programme, it's left alone and listed. `python run.py update --dry-run` shows what it would do.
 
 ## Exercises
 
