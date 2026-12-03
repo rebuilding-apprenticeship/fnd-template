@@ -1,0 +1,8 @@
+{
+  "name": "apprenticeship-fnd",
+  "private": true,
+  "description": "Fundamentals: only so your editor knows Node's built-in modules (node:net, node:fs, \u2026). Your code runs without it.",
+  "devDependencies": {
+    "@types/node": "22.20.7"
+  }
+}

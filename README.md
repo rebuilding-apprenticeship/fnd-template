@@ -19,6 +19,7 @@ This is one repository for the whole track. Each exercise is a branch that you o
 
    ```
    python run.py setup
+   npm install                # writing TypeScript? Lets your editor know Node's modules (node:net and so on)
    python run.py doctor       # says exactly what's missing, if anything
    python run.py hooks        # optional: run the exercise's checks before each commit
    ```
