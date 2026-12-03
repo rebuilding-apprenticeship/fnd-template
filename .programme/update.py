@@ -165,6 +165,8 @@ def main(repo: Path, template: str, args: list[str]) -> int:
             return 1
         print(f"Merged into {current}. Your other branches get it when you merge {base} into them (git merge {base}).")
     _clear_emptied(repo, remove)
+    if (repo / "course" / "checks").is_dir() and not (repo / "course" / "checks" / ".venv").exists():
+        print("The checks have moved, so install their tools again: python run.py setup")
     return 0
 
 
