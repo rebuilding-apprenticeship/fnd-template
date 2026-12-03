@@ -28,9 +28,9 @@ Listen on `127.0.0.1:<n>`. Accept `--data-dir` and ignore it for now (you'll use
 
 ## Deliverables
 
-- `kvd` source, wired into `run.sh`
-- `PROTOCOL.md`, with runnable examples (below)
-- `DECISIONS.md`: at least five decisions you made, with the alternative you rejected for each (e.g. length-prefixed vs line-delimited values)
+- `kvd` source in `src/` (with the starter, edit `src/kvd.py` or `src/kvd.ts`, never the copy in `starters/`), wired into `run.sh`
+- `PROTOCOL.md` at the top of the repository, with runnable examples (below)
+- `DECISIONS.md` at the top of the repository: at least five decisions you made, with the alternative you rejected for each (e.g. length-prefixed vs line-delimited values)
 
 ## Writing examples the checks can run
 

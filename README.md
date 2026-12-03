@@ -41,6 +41,20 @@ python run.py replay                          # FND-10: replay balance traffic, 
 python run.py flaky --upstream 8080           # FND-11: a fault-injecting proxy on port 9000
 ```
 
+## Where your work goes
+
+| Yours to write and edit | |
+|---|---|
+| `src/` | your code: `kvd` and everything after it. `python run.py start FND-01 --lang python` puts a starter here |
+| `run.sh` | how the checks start your programs: uncomment one line per program as you reach it |
+| `PROTOCOL.md`, `DECISIONS.md` and each exercise's other write-ups | at the top of the repository, next to this README |
+| `tests/` | your own tests (from FND-02) |
+
+| Leave alone | |
+|---|---|
+| `starters/` | the originals that `start --lang` copies into `src/`. Editing them changes nothing: the checks run what's in `src/` |
+| `briefs/`, `checks/`, `tools/`, `malformed/`, `races/`, `run.py` | the exercises, the checks and their tools. If one looks wrong, ask; don't change it |
+
 `python run.py` on its own lists every command. The checks never read your code. They start your programs through `run.sh` and talk to them over sockets, files and signals, so edit `run.sh` as each exercise asks.
 
 ## Exercises

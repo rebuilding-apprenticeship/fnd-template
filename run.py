@@ -130,7 +130,9 @@ def cmd_start(args: list[str]) -> int:
             say("src/ already exists, so the starter was not copied.")
         else:
             shutil.copytree(REPO / "starters" / lang / "src", REPO / "src")
-            say(f"Copied the {lang} starter into src/. Now point run.sh at it.")
+            ext = "py" if lang == "python" else "ts"
+            say(f"Copied the {lang} starter to src/kvd.{ext}: edit that file (not the one in starters/), "
+                f"and uncomment the {lang} line for kvd in run.sh.")
     say(f"\nBrief: briefs/{ex}.md\nWhen you're ready: python run.py check {ex}")
     return 0
 
