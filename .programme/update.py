@@ -14,6 +14,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import shutil
 import subprocess
 import urllib.request
 from pathlib import Path
@@ -155,9 +156,24 @@ def main(repo: Path, template: str, args: list[str]) -> int:
         if subprocess.run(["git", "push", "--quiet", "origin", base], cwd=repo).returncode != 0:
             print(f"Couldn't push {base}; push it yourself (git push origin {base}) so your pull requests compare against it.")
     if base != current:
-        if subprocess.run(["git", "merge", "--quiet", "--no-edit", base], cwd=repo).returncode != 0:
+        # No directory-rename guessing: when the programme moves a folder, files you keep in a folder of the
+        # same name (FND-06's races/, say) stay where you put them.
+        if subprocess.run(["git", "-c", "merge.directoryRenames=false", "merge", "--quiet", "--no-edit", base],
+                          cwd=repo).returncode != 0:
             subprocess.run(["git", "merge", "--abort"], cwd=repo)
             print(f"Merging {base} into {current} hit a conflict, so it was undone. Ask for help in your cohort's channel.")
             return 1
         print(f"Merged into {current}. Your other branches get it when you merge {base} into them (git merge {base}).")
+    _clear_emptied(repo, remove)
     return 0
+
+
+def _clear_emptied(repo: Path, removed: list[str]) -> None:
+    """Folders the programme emptied (moved elsewhere, say) still hold what git ignores: a checks/.venv,
+    __pycache__. Delete such a folder only if nothing in it is tracked and nothing untracked is yours."""
+    folders = sorted({str(Path(p).parents[i]) for p in removed for i in range(len(Path(p).parents) - 1)},
+                     key=lambda d: d.count("/"), reverse=True)
+    for d in folders:
+        if (repo / d).is_dir() and not _git(repo, "ls-files", "--", d) \
+                and not _git(repo, "ls-files", "--others", "--exclude-standard", "--", d):
+            shutil.rmtree(repo / d)

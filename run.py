@@ -14,13 +14,14 @@ import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent
+COURSE = REPO / "course"  # the programme's briefs, checks, tools and starters
 TRACK = "FND"
 PG_URL = os.environ.get("CHECKS_PG_URL", "postgresql://postgres:postgres@localhost:5432/postgres")
 
-TOOLS = {  # python run.py <tool> [args…] runs tools/<tool>.py with the checks' Python
+TOOLS = {  # python run.py <tool> [args…] runs course/tools/<tool>.py with the checks' Python
     "crashbox": "FND-03 on: crash-test your kvd, e.g. --kill --runs 200",
     "workload": "FND-05: run the prediction workload through your pool-driver",
-    "rawsend": "FND-07: send a raw request file to your server, e.g. malformed/04-missing-host.http --port 8080",
+    "rawsend": "FND-07: send a raw request file to your server, e.g. course/malformed/04-missing-host.http --port 8080",
     "chaos": "FND-08: misbehaving report requests, e.g. --port 8080 --prefix c.",
     "twosession": "FND-09: step through two Postgres sessions, e.g. anomalies/1-naive.sql",
     "replay": "FND-10: replay balance traffic, with and without your cache",
@@ -62,7 +63,7 @@ def uv() -> str:
 
 def in_checks(*args: str) -> int:
     """Run a command with the checks' Python environment."""
-    return subprocess.call([uv(), "run", "--project", "checks", "--quiet", *args], cwd=REPO)
+    return subprocess.call([uv(), "run", "--project", "course/checks", "--quiet", *args], cwd=REPO)
 
 
 def git(*args: str, check: bool = True) -> str:
@@ -81,15 +82,15 @@ def exercise(arg: str | None) -> str:
         arg = branch
     m = re.fullmatch(r"(?:fnd-?)?(\d{1,2})", arg.strip(), re.I)
     if not m:
-        sys.exit(f"'{arg}' isn't an exercise. Use a code like FND-01; the briefs are in briefs/.")
+        sys.exit(f"'{arg}' isn't an exercise. Use a code like FND-01; the briefs are in course/briefs/.")
     ex = f"{TRACK}-{int(m.group(1)):02d}"
-    if not (REPO / "briefs" / f"{ex}.md").exists():
-        sys.exit(f"No exercise called {ex}. See briefs/.")
+    if not (COURSE / "briefs" / f"{ex}.md").exists():
+        sys.exit(f"No exercise called {ex}. See course/briefs/.")
     return ex
 
 
 def checks_dir(ex: str) -> Path:
-    return REPO / "checks" / ex.lower().replace("-", "")
+    return COURSE / "checks" / ex.lower().replace("-", "")
 
 
 def started() -> list[str]:
@@ -101,7 +102,7 @@ def started() -> list[str]:
 
 
 def cmd_setup(args: list[str]) -> int:
-    if subprocess.call([uv(), "sync", "--project", "checks", "--quiet"], cwd=REPO) != 0:
+    if subprocess.call([uv(), "sync", "--project", "course/checks", "--quiet"], cwd=REPO) != 0:
         return fail("Installing the checks' tools failed. Run `python run.py doctor` to see what's missing.")
     for f in [REPO / "run.sh", *(REPO / ".githooks").glob("*")]:
         f.chmod(f.stat().st_mode | 0o111)
@@ -130,11 +131,11 @@ def cmd_start(args: list[str]) -> int:
         if (REPO / "src").exists():
             say("src/ already exists, so the starter was not copied.")
         else:
-            shutil.copytree(REPO / "starters" / lang / "src", REPO / "src")
+            shutil.copytree(COURSE / "starters" / lang / "src", REPO / "src")
             ext = "py" if lang == "python" else "ts"
-            say(f"Copied the {lang} starter to src/kvd.{ext}: edit that file (not the one in starters/), "
+            say(f"Copied the {lang} starter to src/kvd.{ext}: edit that file (not the one in course/starters/), "
                 f"and uncomment the {lang} line for kvd in run.sh.")
-    say(f"\nBrief: briefs/{ex}.md\nWhen you're ready: python run.py check {ex}")
+    say(f"\nBrief: course/briefs/{ex}.md\nWhen you're ready: python run.py check {ex}")
     return 0
 
 
@@ -156,7 +157,7 @@ def cmd_check_all(args: list[str]) -> int:
 
 
 def cmd_check_ci(args: list[str]) -> int:
-    return in_checks("python", "checks/harness/ci.py")
+    return in_checks("python", "course/checks/harness/ci.py")
 
 
 def cmd_hooks(args: list[str]) -> int:
@@ -213,7 +214,7 @@ def cmd_doctor(args: list[str]) -> int:
     row(sys.version_info >= (3, 11), f"Python {sys.version.split()[0]}", "Install Python 3.11 or newer.")
     row(shutil.which("git") is not None, "git", "Install git: https://git-scm.com/downloads")
     row(shutil.which("uv") is not None, "uv", "Install uv: https://docs.astral.sh/uv/getting-started/installation/")
-    synced = (REPO / "checks" / ".venv").exists()
+    synced = (COURSE / "checks" / ".venv").exists()
     row(synced, "the checks' tools are installed", "Run: python run.py setup")
 
     starter = (REPO / "src").exists() and any((REPO / "src").rglob("*.ts"))
@@ -233,7 +234,7 @@ def cmd_doctor(args: list[str]) -> int:
     except OSError:
         reachable = False
     if reachable and synced:
-        res = subprocess.run([uv(), "run", "--project", "checks", "--quiet", "python", "-c",
+        res = subprocess.run([uv(), "run", "--project", "course/checks", "--quiet", "python", "-c",
                               f"import psycopg; psycopg.connect({PG_URL!r}).close()"], cwd=REPO, capture_output=True, text=True)
         row(res.returncode == 0, "Postgres accepts the checks' login (needed from FND-09)",
             "The checks log in as postgres/postgres. Create that role: "
@@ -256,7 +257,7 @@ def cmd_doctor(args: list[str]) -> int:
 
 
 def cmd_tool(name: str, args: list[str]) -> int:
-    return in_checks("python", f"tools/{name}.py", *args)
+    return in_checks("python", f"course/tools/{name}.py", *args)
 
 
 def programme():

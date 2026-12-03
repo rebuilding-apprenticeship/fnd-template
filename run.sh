@@ -27,13 +27,13 @@ case "$program" in
     not_set_up
     ;;
   pool-driver)
-    # FND-05: ./run.sh pool-driver --workers <n> --queue <q>   (protocol in briefs/FND-05.md)
+    # FND-05: ./run.sh pool-driver --workers <n> --queue <q>   (protocol in course/briefs/FND-05.md)
     #   Python:     exec python3 src/pool_driver.py "$@"
     #   TypeScript: exec node --experimental-strip-types src/pool_driver.ts "$@"
     not_set_up
     ;;
   race)
-    # FND-06: ./run.sh race <1-4> [--fixed]                    (contract in briefs/FND-06.md)
+    # FND-06: ./run.sh race <1-4> [--fixed]                    (contract in course/briefs/FND-06.md)
     #   Exit 0 = behaved, 1 = the bug showed (say how in one line on stdout), 2 = no program for that race.
     #   Python:     exec python3 src/races/race.py "$@"
     #   TypeScript: exec node --experimental-strip-types src/races/race.ts "$@"
@@ -41,7 +41,7 @@ case "$program" in
     ;;
   http)
     # FND-07, FND-08: ./run.sh http --port <n> --data-dir <dir> [--workers <n> --queue <q>]
-    #   HTTP/1.1 on 127.0.0.1:<n>, parsed by hand (contract in briefs/FND-07.md and briefs/FND-08.md).
+    #   HTTP/1.1 on 127.0.0.1:<n>, parsed by hand (contract in course/briefs/FND-07.md and course/briefs/FND-08.md).
     #   FND-08's checks always pass --workers and --queue; FND-07's never do, so give them defaults.
     #   Python:     exec python3 src/httpd.py "$@"
     #   TypeScript: exec node --experimental-strip-types src/httpd.ts "$@"
@@ -55,14 +55,14 @@ case "$program" in
     not_set_up
     ;;
   ledger-driver)
-    # FND-09: ./run.sh ledger-driver talks to $DATABASE_URL; JSON lines in and out (protocol in briefs/FND-09.md)
+    # FND-09: ./run.sh ledger-driver talks to $DATABASE_URL; JSON lines in and out (protocol in course/briefs/FND-09.md)
     #   Python:     exec python3 src/ledger_driver.py
     #   TypeScript: exec node --experimental-strip-types src/ledger_driver.ts
     not_set_up
     ;;
   ledgerlite)
     # FND-10 to FND-12: ./run.sh ledgerlite --port <n> --data-dir <dir> [--cache-capacity <n>] [--no-cache] [--workers <n> --queue <q>]
-    #   With DATABASE_URL set. Your FND-07/08 HTTP server in front of your FND-09 ledger (briefs/LEDGERLITE-API.md).
+    #   With DATABASE_URL set. Your FND-07/08 HTTP server in front of your FND-09 ledger (course/briefs/LEDGERLITE-API.md).
     #   Python:     exec python3 src/ledgerlite.py "$@"
     #   TypeScript: exec node --experimental-strip-types src/ledgerlite.ts "$@"
     not_set_up

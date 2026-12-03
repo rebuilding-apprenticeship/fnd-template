@@ -1,5 +1,5 @@
 .venv/
-checks/.venv/
+course/checks/.venv/
 __pycache__/
 node_modules/
 .ci-*.xml

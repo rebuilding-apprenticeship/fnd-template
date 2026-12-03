@@ -29,12 +29,12 @@ On macOS, if `python` isn't found, use `python3`.
 ## Working on an exercise
 
 ```
-python run.py start FND-01                    # creates branch fnd-01 and points you at briefs/FND-01.md
+python run.py start FND-01                    # creates branch fnd-01 and points you at course/briefs/FND-01.md
 python run.py start FND-01 --lang python      # same, and copies a minimal starter into src/ (or --lang typescript)
 python run.py check                           # run the checks of the exercise you're on
 python run.py submit                          # commit, push, and print the pull-request link
-python run.py crashbox --kill --runs 200      # FND-03 on: crash-test your kvd (see briefs/FND-03.md)
-python run.py rawsend malformed/04-missing-host.http --port 8080   # FND-07: send raw bytes, see the reply
+python run.py crashbox --kill --runs 200      # FND-03 on: crash-test your kvd (see course/briefs/FND-03.md)
+python run.py rawsend course/malformed/04-missing-host.http --port 8080   # FND-07: send raw bytes, see the reply
 python run.py chaos --port 8080 --prefix c.   # FND-08: misbehaving report requests
 python run.py twosession anomalies/1-naive.sql   # FND-09: step through two Postgres sessions
 python run.py replay                          # FND-10: replay balance traffic, with and without your cache
@@ -47,13 +47,13 @@ python run.py flaky --upstream 8080           # FND-11: a fault-injecting proxy 
 |---|---|
 | `src/` | your code: `kvd` and everything after it. `python run.py start FND-01 --lang python` puts a starter here |
 | `run.sh` | how the checks start your programs: uncomment one line per program as you reach it |
-| `PROTOCOL.md`, `DECISIONS.md` and each exercise's other write-ups | at the top of the repository, next to this README |
+| `PROTOCOL.md`, `DECISIONS.md` and each exercise's other write-ups | at the top of the repository, next to this README (FND-06's go in `races/`) |
 | `tests/` | your own tests (from FND-02) |
 
 | Leave alone | |
 |---|---|
-| `starters/` | the originals that `start --lang` copies into `src/`. Editing them changes nothing: the checks run what's in `src/` |
-| `briefs/`, `checks/`, `tools/`, `malformed/`, `races/`, `run.py`, `.programme/` | the exercises, the checks and their tools. If one looks wrong, ask; don't change it |
+| `course/` | the programme's part: the briefs, the checks and their tools, and the starters. `start --lang` copies a starter into `src/`; edit that copy, not the original. If something here looks wrong, ask; don't change it |
+| `run.py`, `.programme/` | the commands, and what `python run.py update` uses |
 
 `python run.py` on its own lists every command. The checks never read your code. They start your programs through `run.sh` and talk to them over sockets, files and signals, so edit `run.sh` as each exercise asks.
 
@@ -65,21 +65,21 @@ Now and then the programme fixes a check or clarifies a brief. `python run.py do
 
 | Week | Exercise | Brief |
 |---|---|---|
-| 1 | FND-01 · A key-value store in memory | [briefs/FND-01.md](briefs/FND-01.md) |
-| 1 | FND-02 · Testing the store by hand | [briefs/FND-02.md](briefs/FND-02.md) |
-| 2 | FND-03 · Making it durable: an append-only log | [briefs/FND-03.md](briefs/FND-03.md) |
-| 3 | FND-04 · Crash recovery, checksums and compaction | [briefs/FND-04.md](briefs/FND-04.md) |
-| 4 | FND-05 · A bounded worker pool | [briefs/FND-05.md](briefs/FND-05.md) |
-| 4 | FND-06 · Races by hand: produce, observe, fix | [briefs/FND-06.md](briefs/FND-06.md) |
-| 5 | FND-07 · HTTP from a raw socket | [briefs/FND-07.md](briefs/FND-07.md) |
-| 6 | FND-08 · Timeouts, deadlines and cancellation | [briefs/FND-08.md](briefs/FND-08.md) |
-| 7 | FND-09 · Schema, transactions and isolation anomalies | [briefs/FND-09.md](briefs/FND-09.md) |
-| 7 | FND-10 · A cache, and its consequences | [briefs/FND-10.md](briefs/FND-10.md) |
-| 7 | FND-11 · A CLI client with retries and idempotency | [briefs/FND-11.md](briefs/FND-11.md) |
-| 8 | FND-12 ★ · Ledgerlite: the capstone (gate) | [briefs/FND-12.md](briefs/FND-12.md) |
+| 1 | FND-01 · A key-value store in memory | [course/briefs/FND-01.md](course/briefs/FND-01.md) |
+| 1 | FND-02 · Testing the store by hand | [course/briefs/FND-02.md](course/briefs/FND-02.md) |
+| 2 | FND-03 · Making it durable: an append-only log | [course/briefs/FND-03.md](course/briefs/FND-03.md) |
+| 3 | FND-04 · Crash recovery, checksums and compaction | [course/briefs/FND-04.md](course/briefs/FND-04.md) |
+| 4 | FND-05 · A bounded worker pool | [course/briefs/FND-05.md](course/briefs/FND-05.md) |
+| 4 | FND-06 · Races by hand: produce, observe, fix | [course/briefs/FND-06.md](course/briefs/FND-06.md) |
+| 5 | FND-07 · HTTP from a raw socket | [course/briefs/FND-07.md](course/briefs/FND-07.md) |
+| 6 | FND-08 · Timeouts, deadlines and cancellation | [course/briefs/FND-08.md](course/briefs/FND-08.md) |
+| 7 | FND-09 · Schema, transactions and isolation anomalies | [course/briefs/FND-09.md](course/briefs/FND-09.md) |
+| 7 | FND-10 · A cache, and its consequences | [course/briefs/FND-10.md](course/briefs/FND-10.md) |
+| 7 | FND-11 · A CLI client with retries and idempotency | [course/briefs/FND-11.md](course/briefs/FND-11.md) |
+| 8 | FND-12 ★ · Ledgerlite: the capstone (gate) | [course/briefs/FND-12.md](course/briefs/FND-12.md) |
 
 ## The rules, briefly
 
 - **AI is off for this whole track.** Nobody checks. The track exists to build the mental model you'll later use to judge code that agents write, and using an agent here skips exactly that.
 - **The checks are the floor, not the grade.** Each brief says what the checks can't judge. Your reviewer covers it, mostly by asking you questions.
-- **Don't edit `checks/`.** If you think a check is wrong, say so in your pull request, or use **Flag** on the exercise page of the website.
+- **Don't edit `course/`.** If you think a check is wrong, say so in your pull request, or use **Flag** on the exercise page of the website.
