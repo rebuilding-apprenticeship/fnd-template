@@ -109,6 +109,10 @@ def main(repo: Path, template: str, args: list[str]) -> int:
         if have == {want}:
             continue
         was = shipped(path)
+        if path.startswith(".programme/"):
+            # The updater itself is always the programme's, even when it arrived by hand in an older copy.
+            (update if None not in have else add).append(path)
+            continue
         # Every branch still has what was shipped (or already has the new version); a new file must be
         # absent everywhere. Anything else, including a file you deleted, is yours.
         if have <= ({was, want} if was is not None else {None, want}):
