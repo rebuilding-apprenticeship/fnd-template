@@ -178,4 +178,7 @@ def _clear_emptied(repo: Path, removed: list[str]) -> None:
     for d in folders:
         if (repo / d).is_dir() and not _git(repo, "ls-files", "--", d) \
                 and not _git(repo, "ls-files", "--others", "--exclude-standard", "--", d):
-            shutil.rmtree(repo / d)
+            try:
+                shutil.rmtree(repo / d)
+            except OSError as e:
+                print(f"Couldn't remove the old {d}/ ({e.strerror}). Stop whatever is using it, then delete it.")
