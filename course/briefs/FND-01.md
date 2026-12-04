@@ -26,6 +26,13 @@ Edit `run.sh` so that this starts your server:
 
 Listen on `127.0.0.1:<n>`. Accept `--data-dir` and ignore it for now (you'll use it in FND-03). Use any language. `python run.py start FND-01 --lang python` (or `typescript`) copies a minimal starter into `src/` if you want one.
 
+To try your server by hand before the checks, start it and talk to it with any TCP client, for example `nc`:
+
+```
+./run.sh kvd --port 7070 --data-dir /tmp/kvd &
+printf 'SET a 5\nhello\nGET a\n' | nc -q 1 127.0.0.1 7070      # macOS: nc -w 1 127.0.0.1 7070
+```
+
 ## Deliverables
 
 - `kvd` source in `src/` (with the starter, edit `src/kvd.py` or `src/kvd.ts`, never the copy in `course/starters/`), wired into `run.sh`
@@ -47,6 +54,8 @@ The checks can't know your protocol, so they run the examples in your `PROTOCOL.
 ```
 ````
 
+The example shows one possible design (a length on the `SET` line, the value on the next). The protocol is yours to design; your examples just have to match it.
+
 | Line | Meaning |
 |---|---|
 | `> text` | send `text` and a newline (`\n`; tag the block `crlf` to send `\r\n`) |
@@ -58,6 +67,7 @@ The checks can't know your protocol, so they run the examples in your `PROTOCOL.
 
 - **Escapes** work in sent and expected text: `\n`, `\r`, `\t`, `\\`, `\xNN`.
 - **Use placeholders for keys:** `{k1}` to `{k9}`. Each run gets different keys, so 50 clients can run your examples at once without colliding. `{len:k1}` is the length in bytes of whatever `{k1}` became, for protocols that length-prefix keys.
+- **A `KEYS` example sees every key on the server**, including the ones your other examples and the other clients set: give it a prefix only that example uses, like `KEYS {k1}`.
 - **Tag malformed-input examples** with `malformed`: ```` ```kv-example malformed ````. You need at least three.
 - After each example the checks wait briefly. If your server sends anything the example doesn't show, that's a failure: your document should describe everything the server says.
 
@@ -66,7 +76,7 @@ The checks can't know your protocol, so they run the examples in your `PROTOCOL.
 Run `python run.py check FND-01`. The checks:
 
 1. find runnable examples for `GET`, `SET`, `DEL` and `KEYS`, and at least three malformed ones;
-2. run every example against a fresh server;
+2. run every example, one after another, on one server (each with its own keys);
 3. run your examples on 50 connections at once, 20 rounds each;
 4. send garbage, half a command, and abrupt disconnects, then check your server still answers.
 

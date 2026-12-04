@@ -134,7 +134,7 @@ def cmd_start(args: list[str]) -> int:
             shutil.copytree(COURSE / "starters" / lang / "src", REPO / "src")
             ext = "py" if lang == "python" else "ts"
             say(f"Copied the {lang} starter to src/kvd.{ext}: edit that file (not the one in course/starters/), "
-                f"and uncomment the {lang} line for kvd in run.sh.")
+                f"and in run.sh's kvd case, replace not_set_up with the {lang} exec line.")
     say(f"\nBrief: course/briefs/{ex}.md\nWhen you're ready: python run.py check {ex}")
     return 0
 

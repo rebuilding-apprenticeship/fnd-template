@@ -2,7 +2,7 @@
 
 What these checks verify, from outside, in any language:
   1. PROTOCOL.md has runnable examples for GET, SET, DEL and KEYS, and at least three of malformed input.
-  2. Every example runs exactly as written against a fresh server.
+  2. Every example runs exactly as written, one after another, on one server.
   3. The examples still hold on 50 connections at once, 20 times each, with different keys per run.
   4. The server survives garbage, half-sent commands and clients that disconnect, and still answers.
 

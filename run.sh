@@ -1,5 +1,6 @@
 #!/usr/bin/env sh
-# How the checks start your programs. Edit the line for each program as you reach it.
+# How the checks start your programs. As you reach each program, replace the `not_set_up` line in its case
+# with one `exec` line (the comments show the Python and TypeScript ones).
 #
 # The checks call `./run.sh <program> [args…]`. Use `exec` so signals reach your program directly.
 # Any language works if this file can start it. Python and TypeScript examples are in the comments.
@@ -9,7 +10,7 @@ program="${1:-}"
 [ $# -gt 0 ] && shift
 
 not_set_up() {
-  echo "run.sh: '$program' isn't set up yet. Edit run.sh to start it (see the comments there)." >&2
+  echo "run.sh: '$program' isn't set up yet. In run.sh's '$program' case, replace not_set_up with the exec line for your language." >&2
   exit 2
 }
 

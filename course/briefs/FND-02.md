@@ -25,7 +25,7 @@ Use your language's standard test runner only: `pytest` or `unittest` for Python
 
 ## How the checks run your tests
 
-Edit the `test)` case in `run.sh` so that this runs your whole suite and exits 0 when it passes:
+In `run.sh`'s `test)` case, replace `not_set_up` with one `exec` line, so that this runs your whole suite and exits 0 when it passes:
 
 ```
 ./run.sh test
@@ -40,7 +40,7 @@ For example:
 #   TypeScript: exec node --experimental-strip-types --test tests/*.test.ts
 ```
 
-`python run.py check` runs through `uv`, so `python3` there already has `pytest`. To run your tests outside `python run.py check`, install `pytest` yourself (`uv tool install pytest`, or a virtualenv).
+In a codespace, `python3` has `pytest` (setup installs it). On your own machine, install it (`python3 -m pip install --user pytest`, or a virtualenv), or use `unittest`, which needs nothing: `exec python3 -m unittest discover -s tests`.
 
 ## Deliverables
 

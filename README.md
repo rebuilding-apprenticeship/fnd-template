@@ -19,7 +19,7 @@ This is one repository for the whole track. Each exercise is a branch that you o
 
    ```
    python run.py setup
-   npm install                # writing TypeScript? Lets your editor know Node's modules (node:net and so on)
+   npm install                # TypeScript only (skip it for Python): lets your editor know Node's modules
    python run.py doctor       # says exactly what's missing, if anything
    python run.py hooks        # optional: run the exercise's checks before each commit
    ```
@@ -46,14 +46,14 @@ python run.py flaky --upstream 8080           # FND-11: a fault-injecting proxy 
 | Yours to write and edit | |
 |---|---|
 | `src/` | your code: `kvd` and everything after it. `python run.py start FND-01 --lang python` puts a starter here |
-| `run.sh` | how the checks start your programs: uncomment one line per program as you reach it |
+| `run.sh` | how the checks start your programs: as you reach each one, replace its `not_set_up` line with the `exec` line for your language |
 | `PROTOCOL.md`, `DECISIONS.md` and each exercise's other write-ups | at the top of the repository, next to this README (FND-06's go in `races/`) |
 | `tests/` | your own tests (from FND-02) |
 
 | Leave alone | |
 |---|---|
 | `course/` | the programme's part: the briefs, the checks and their tools, and the starters. `start --lang` copies a starter into `src/`; edit that copy, not the original. If something here looks wrong, ask; don't change it |
-| `run.py`, `.programme/` | the commands, and what `python run.py update` uses |
+| `run.py`, `.programme/`, `.exercises` | the commands, what `python run.py update` uses, and the list of exercises you've started (`start` and `submit` keep it) |
 
 `python run.py` on its own lists every command. The checks never read your code. They start your programs through `run.sh` and talk to them over sockets, files and signals, so edit `run.sh` as each exercise asks.
 
